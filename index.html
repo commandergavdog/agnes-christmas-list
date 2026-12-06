@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agnes's Christmas List</title>
+<meta name="description" content="Agnes's Christmas wish list for 2026.">
+<meta name="theme-color" content="#5c6646">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Caper colorway (inspired by the Baggu dopp kit: caper green, periwinkle zip, plum handle) */
+  :root {
+    --bg: #ecebe7;
+    --card: #fbfbf9;
+    --ink: #2a2d24;
+    --muted: #6c6f63;
+    --accent: #5c6646;
+    --accent-dark: #474f35;
+    --line: #dddbd3;
+    --header-bg: #5c6646;
+    --header-ink: #fff;
+    --eyebrow: #c3caf2;
+    --flake: rgba(195,202,242,.35);
+    --price: #6b3a4b;
+    --store: #4f5ba3;
+    --zip: #7f8ac2;
+    --soon-a: #f4f3ef;
+    --soon-b: #ebeae4;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.45 Inter, system-ui, -apple-system, sans-serif;
+  }
+  header {
+    background: var(--header-bg);
+    color: var(--header-ink);
+    text-align: center;
+    padding: 48px 20px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before, header::after {
+    content: "❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄ ✦ ❄";
+    position: absolute; left: 0; right: 0;
+    font-size: 14px; letter-spacing: 14px;
+    color: var(--flake);
+    white-space: nowrap; text-align: center;
+  }
+  header::before { top: 12px; }
+  header::after { bottom: 12px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase;
+    color: var(--eyebrow);
+  }
+  h1 {
+    margin: 0;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(34px, 9vw, 56px);
+    line-height: 1.05;
+  }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } main { padding-top: 36px; } }
+  @media (min-width: 980px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .photo {
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: contain; padding: 10px; display: block; }
+  .photo img.cover { object-fit: cover; padding: 0; }
+  .photo.soon {
+    background: repeating-linear-gradient(45deg, var(--soon-a), var(--soon-a) 10px, var(--soon-b) 10px, var(--soon-b) 20px);
+    color: var(--muted); font-size: 14px; text-align: center; flex-direction: column; gap: 6px;
+  }
+  .photo.soon span { font-size: 32px; }
+
+  .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .store { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--store); }
+  .title { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .note { font-size: 13px; color: var(--muted); }
+  .price { margin-top: auto; padding-top: 8px; font-family: Fraunces, Georgia, serif; font-size: 20px; font-weight: 600; color: var(--price); }
+  .price.none { font-family: inherit; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .buy {
+    margin-top: 10px;
+    display: block; text-align: center;
+    background: var(--accent); color: #fff;
+    text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 11px 12px; border-radius: 10px;
+    min-height: 44px;
+  }
+  .buy:hover { background: var(--accent-dark); }
+  .buy:focus-visible { outline: 3px solid var(--store); outline-offset: 2px; }
+  .buy.disabled { background: #efe7de; color: var(--muted); pointer-events: none; }
+
+  /* periwinkle "zipper" band under the header */
+  .stripe {
+    height: 12px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 3px, rgba(42,45,36,.28) 3px 5px) center / 100% 4px no-repeat,
+      var(--zip);
+  }
+
+  /* ---------- Intro animations ---------- */
+  .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .snow i {
+    position: absolute; top: -12px; display: block;
+    width: var(--s, 5px); height: var(--s, 5px); border-radius: 50%;
+    background: rgba(255,255,255,.75);
+    animation: fall var(--d, 9s) linear var(--delay, 0s) infinite;
+    opacity: 0;
+  }
+  @keyframes fall {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    10%  { opacity: .8; }
+    90%  { opacity: .6; }
+    100% { transform: translate3d(var(--drift, 20px), 260px, 0); opacity: 0; }
+  }
+  header .eyebrow, header h1 { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    header .eyebrow { animation: rise .7s cubic-bezier(.2,.7,.2,1) .1s both; }
+    header h1       { animation: rise .9s cubic-bezier(.2,.7,.2,1) .25s both; }
+    header::before, header::after { animation: fade 1.2s ease .5s both; }
+    .stripe { transform-origin: left center; animation: unzip .9s cubic-bezier(.65,0,.35,1) .45s both; }
+
+    .js-anim .card, .js-anim footer {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+      transition-delay: calc(var(--i, 0) * 90ms + var(--base, 0ms));
+    }
+    .js-anim .card.in, .js-anim footer.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+  @keyframes rise  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes fade  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes unzip { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 20px 40px; }
+  footer p { margin: 0 0 6px; }
+  footer .credit { margin-top: 10px; font-family: Fraunces, Georgia, serif; font-size: 15px; font-weight: 600; color: var(--price); }
+
+  @media (max-width: 380px) {
+    .grid { gap: 10px; }
+    .body { padding: 10px 10px 12px; }
+    .title { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="snow" aria-hidden="true"></div>
+  <p class="eyebrow">Christmas 2026</p>
+  <h1>Agnes's<br>Christmas List</h1>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+
+<main>
+  <ul class="grid">
+
+    <li class="card">
+      <div class="photo"><img src="img/mascara-eyeliner.jpg" alt="Burgundy mascara and eyeliner set" loading="lazy" width="1000" height="1000"></div>
+      <div class="body">
+        <span class="store">Amazon</span>
+        <h2 class="title">Burgundy Mascara &amp; Eyeliner Set</h2>
+        <span class="price">$8.98</span>
+        <a class="buy" href="https://www.amazon.com/dp/B0HHHKVF2R?th=1" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img src="img/mascara.jpg" alt="Burgundy mascara" loading="lazy" width="1000" height="1000"></div>
+      <div class="body">
+        <span class="store">Amazon</span>
+        <h2 class="title">Burgundy Mascara</h2>
+        <span class="price">$6.98</span>
+        <a class="buy" href="https://www.amazon.com/dp/B0HHGZQ545?th=1" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img src="img/moisturizer.jpg" alt="Vanicream Daily Facial Moisturizer" loading="lazy" width="1000" height="1000"></div>
+      <div class="body">
+        <span class="store">Target</span>
+        <h2 class="title">Vanicream Daily Facial Moisturizer</h2>
+        <span class="note">Unscented, 3 fl oz</span>
+        <span class="price">$13.99</span>
+        <a class="buy" href="https://www.target.com/p/vanicream-daily-facial-moisturizer-for-sensitive-skin-3-fl-oz/-/A-80038093" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img class="cover" src="img/liis-vivid.jpg" alt="Liis Vivid Discovery Set" loading="lazy" width="864" height="1200"></div>
+      <div class="body">
+        <span class="store">Liis</span>
+        <h2 class="title">Vivid Discovery Set</h2>
+        <span class="note">Fragrance samples</span>
+        <span class="price">$42.00</span>
+        <a class="buy" href="https://liisfragrances.com/products/vivid-discovery-set" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img class="cover" src="img/liis-unseen.jpg" alt="Liis Unseen Discovery Set" loading="lazy" width="864" height="1200"></div>
+      <div class="body">
+        <span class="store">Liis</span>
+        <h2 class="title">Unseen Discovery Set</h2>
+        <span class="note">Fragrance samples</span>
+        <span class="price">$42.00</span>
+        <a class="buy" href="https://liisfragrances.com/products/unseen-discovery-set" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img class="cover" src="img/baggu-cosmetic.jpg" alt="Baggu Large Cosmetic Case in Wild Plum" loading="lazy" width="1000" height="1000"></div>
+      <div class="body">
+        <span class="store">Baggu</span>
+        <h2 class="title">Large Cosmetic Case</h2>
+        <span class="note">Wild Plum</span>
+        <span class="price">$46.00</span>
+        <a class="buy" href="https://baggu.com/products/large-cosmetic-case-wild-plum" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img class="cover" src="img/zara-shirt.jpg" alt="Zara brown boat neck long-sleeve t-shirt" loading="lazy" width="1000" height="1000"></div>
+      <div class="body">
+        <span class="store">Zara</span>
+        <h2 class="title">Boat Neck T-Shirt</h2>
+        <span class="note">Brown</span>
+        <span class="price">$19.90</span>
+        <a class="buy" href="https://www.zara.com/us/en/boat-neck-t-shirt-p04424640.html?v1=615792507" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img src="img/sleep-mask.jpg" alt="Nodpod weighted sleep mask in Wisteria" loading="lazy" width="1000" height="1000"></div>
+      <div class="body">
+        <span class="store">Nodpod</span>
+        <h2 class="title">Weighted Sleep Mask</h2>
+        <span class="price">$38.00</span>
+        <a class="buy" href="https://nodpod.com/products/nodpod?variant=44056904368298" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img src="img/earbuds.jpg" alt="Bose Noise Cancelling Wired Earbuds in Lavender Vibe" loading="lazy" width="1000" height="747"></div>
+      <div class="body">
+        <span class="store">Bose</span>
+        <h2 class="title">Noise Cancelling Wired Earbuds</h2>
+        <span class="note">Lavender Vibe</span>
+        <span class="price">$99.00</span>
+        <a class="buy" href="https://www.bose.com/p/earbuds/bose-noise-cancelling-wired-earbuds/NCWEARB-HEADPHONEIN.html?dwvar_NCWEARB-HEADPHONEIN_color=LAVENDER%20VIBE&amp;quantity=1" target="_blank" rel="noopener">Check it out</a>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo"><img class="cover" src="img/pocket-knife.jpg" alt="Small folding pocket knife" loading="lazy" width="638" height="480"></div>
+      <div class="body">
+        <span class="store">Any store</span>
+        <h2 class="title">Small Pocket Knife</h2>
+        <span class="note">Something like this</span>
+        <span class="price none">Your pick</span>
+      </div>
+    </li>
+
+    <li class="card">
+      <div class="photo soon"><span>💎</span>Photo coming soon</div>
+      <div class="body">
+        <span class="store">Any store</span>
+        <h2 class="title">Small Gold &amp; Silver Hoop Earrings</h2>
+        <span class="price none">Your pick</span>
+      </div>
+    </li>
+  </ul>
+</main>
+
+<footer>
+  <p>Prices as of December 5, 2026 and may change. Merry Christmas! 🎄</p>
+  <p class="credit">Made with ❤️ by Frank</p>
+</footer>
+
+<script>
+  // Intro animations: header snow + staggered card reveal
+  (function () {
+    if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    var snow = document.querySelector('.snow');
+    for (var n = 0; n < 18; n++) {
+      var f = document.createElement('i');
+      f.style.left = (Math.random() * 100) + '%';
+      f.style.setProperty('--s', (3 + Math.random() * 4).toFixed(1) + 'px');
+      f.style.setProperty('--d', (7 + Math.random() * 6).toFixed(1) + 's');
+      f.style.setProperty('--delay', (Math.random() * 8).toFixed(1) + 's');
+      f.style.setProperty('--drift', (Math.random() * 60 - 30).toFixed(0) + 'px');
+      snow.appendChild(f);
+    }
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('js-anim');
+    var items = [].slice.call(document.querySelectorAll('.card, footer'));
+    var first = true;
+    function cols() { return innerWidth >= 980 ? 4 : innerWidth >= 720 ? 3 : 2; }
+    var io = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (e) { return e.isIntersecting; });
+      batch.forEach(function (e, k) {
+        e.target.style.setProperty('--i', k % (cols() * 2));
+        // cards visible on load wait for the header intro to finish
+        e.target.style.setProperty('--base', first ? '550ms' : '0ms');
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+      if (batch.length) first = false;
+    }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    // backstop: reveal anything on screen the observer missed (e.g. fast flings)
+    function sweep() {
+      items.forEach(function (el) {
+        if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
+      });
+    }
+    addEventListener('scroll', function () { clearTimeout(sweep.t); sweep.t = setTimeout(sweep, 150); }, { passive: true });
+    setTimeout(sweep, 1500);
+  })();
+
+</script>
+</body>
+</html>

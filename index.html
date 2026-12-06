@@ -96,11 +96,6 @@
   }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10px; display: block; }
   .photo img.cover { object-fit: cover; padding: 0; }
-  .photo.soon {
-    background: repeating-linear-gradient(45deg, var(--soon-a), var(--soon-a) 10px, var(--soon-b) 10px, var(--soon-b) 20px);
-    color: var(--muted); font-size: 14px; text-align: center; flex-direction: column; gap: 6px;
-  }
-  .photo.soon span { font-size: 32px; }
 
   .body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
   .store { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--store); }
@@ -266,7 +261,7 @@
       <div class="body">
         <span class="store">Vince Camuto</span>
         <h2 class="title">Ammar Knee-High Boot</h2>
-        <span class="note">Black leather</span>
+        <span class="note">Black leather · Size 7.5</span>
         <span class="price">$136.99 <s class="was">$229.00</s></span>
         <a class="buy" href="https://www.vincecamuto.com/collections/womens-boots-booties/products/vince-camuto-ammar-knee-high-boot-black-leather" target="_blank" rel="noopener">Check it out</a>
       </div>
@@ -315,11 +310,12 @@
     </li>
 
     <li class="card">
-      <div class="photo soon"><span>💎</span>Photo coming soon</div>
+      <div class="photo"><img class="cover" src="img/earrings.jpg" alt="Anthropologie water-resistant silver hoop earrings, set of 3" loading="lazy" width="960" height="960"></div>
       <div class="body">
         <span class="store">Anthropologie</span>
         <h2 class="title">Water-Resistant Hoop Earrings, Set of 3</h2>
-        <span class="price none">See price on site</span>
+        <span class="note">Silver</span>
+        <span class="price">$58.00</span>
         <a class="buy" href="https://www.anthropologie.com/shop/water-resistant-hoop-earrings-set-of-3?color=007&amp;type=STANDARD" target="_blank" rel="noopener">Check it out</a>
       </div>
     </li>
